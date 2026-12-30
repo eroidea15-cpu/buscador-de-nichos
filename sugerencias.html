@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Sugerencias</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.youtube.com">
+<meta name="referrer" content="no-referrer"></head><body><script>
+// Página aislada (iframe con sandbox): pide a YouTube las sugerencias de su buscador sin tener acceso a la clave.
+let n=0;
+addEventListener('message',e=>{
+  if(e.source!==parent||!e.data||typeof e.data.q!=='string')return;
+  const {id,q,hl,gl}=e.data,cb='r'+(++n),s=document.createElement('script');let done=false;
+  const end=l=>{if(done)return;done=true;clearTimeout(t);window[cb]=()=>{};s.remove();parent.postMessage({sug:id,l},'*')};
+  const t=setTimeout(()=>end(null),8000);
+  window[cb]=d=>end(Array.isArray(d&&d[1])?d[1].map(x=>String(Array.isArray(x)?x[0]:x)):[]);
+  s.onerror=()=>end(null);
+  const u=new URL('https://www.youtube.com/complete/search');
+  for(const [k,v] of Object.entries({client:'youtube',ds:'yt',oe:'utf-8',hl:hl||'',gl:gl||'',jsonp:cb,q}))if(v)u.searchParams.set(k,v);
+  s.src=u;document.head.append(s)});
+parent.postMessage({sugReady:true},'*');
+</script></body></html>
