@@ -80,3 +80,7 @@ dialog>div,dialog form{display:grid;gap:16px;padding:24px}dialog>div>button,dial
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){#sf{grid-template-columns:minmax(0,1fr) auto!important}#sb{padding-inline:16px;width:auto!important}.opt,#quick{flex-wrap:nowrap!important;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}.opt::-webkit-scrollbar,#quick::-webkit-scrollbar{display:none}.opt>*,#quick button{flex:none!important;width:auto!important;white-space:nowrap}#pre{flex-wrap:nowrap}#fmt button{padding:4px 12px}#foot{column-gap:16px;row-gap:0}#foot button{padding-inline:0}}
 @media(max-width:600px){#fmt{width:max-content!important}#fmt button{flex:none!important}}
+.ideas,.asks{margin:8px 0;padding-left:20px;display:grid;gap:8px}.asks{list-style:none;padding:0}.asks li{padding:8px 0;border-bottom:1px solid var(--line)}.mini button.th{padding:0;border:0;min-height:0}
+@media(max-width:600px){.dvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.dvs button{padding:6px;font-size:14px;white-space:normal;line-height:1.2}}.crow .tag{white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:600px){.ths{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}.ths::-webkit-scrollbar{display:none}.ths button{flex:none}}
