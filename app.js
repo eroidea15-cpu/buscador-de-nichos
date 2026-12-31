@@ -395,7 +395,7 @@ function render(){ui();const list=tab==='v'||tab==='x'||tab==='n',f=list?filtere
   $('sb').disabled=busy||!!kbusy;$('sb').textContent=busy||kbusy?'Buscando…':'Buscar';
   const m=$('msg'),d=S.demo&&(tab==='v'||tab==='c'||tab==='n'),nk=!key&&tab!=='k';m.className='';
   if(note)m.innerHTML=`<p>${esc(note)}</p><button data-act="ok">Cerrar</button>`;
-  else if(nk){m.className='big1';m.innerHTML=blocked?'<div><h2>Abre esta página en Chrome</h2><p>Aquí no hay conexión con YouTube. Si tienes internet, es este visor el que la bloquea.</p></div>':'<div><h2>Conecta YouTube para ver vídeos reales</h2><p>Lo que ves abajo es un ejemplo inventado. Con tu clave gratuita aparecen los vídeos y canales reales.</p></div><button class="go" data-act="key">Conectar con YouTube</button>'}
+  else if(nk){m.className='big1';m.innerHTML=blocked?'<div><h2>Abre esta página en Chrome</h2><p>Aquí no hay conexión con YouTube. Si tienes internet, es este visor el que la bloquea.</p></div>':'<div><h2>Conecta YouTube para ver vídeos reales</h2><p>'+('vcn'.includes(tab)?'Lo que ves abajo es un ejemplo inventado. ':'')+'Con tu clave gratuita aparecen los vídeos y canales reales.</p></div><button class="go" data-act="key">Conectar con YouTube</button>'}
   else if(d)m.innerHTML='<p>Ya puedes buscar. Lo que ves abajo es un ejemplo inventado: escribe un nicho y pulsa Buscar.</p>';
   m.hidden=!(note||nk||d);quota()}
 function go2(t){tab=t;shown=48;if(location.hash.slice(1)!==HASH[t])history.replaceState(null,'','#'+HASH[t]);render();if(t==='s')refreshSaved();if(t==='t')refreshFol()}
